@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todd Vernon - Open Source</title>
+    <style>
+        :root {
+            --bg-dark: #fdfdfd;
+            --bg-card: #f4f4f4;
+            --text: #1d1d1f;
+            --text-muted: #6e6e73;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Projects */
+        .projects {
+            padding: 50px 0 80px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .project-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-card .card-accent-cx {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-card .card-accent-cm {
+            background: linear-gradient(135deg, #e94560, #d63050);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-card .subtitle {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .project-card .description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .project-card .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .project-card .platforms span {
+            background: rgba(0,0,0,0.05);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-card .links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-card .links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .project-card .links a:hover {
+            opacity: 0.7;
+        }
+
+        .link-cx {
+            color: #2563eb;
+        }
+
+        .link-cm {
+            color: #d63050;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Open Source</h1>
+            <p>Portable C++ that builds on everything from your M3 Mac to a 1993 SPARCstation. No dependencies, no package managers. Just <code>make</code>.</p>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <div class="project-grid">
+                <div class="project-card">
+                    <h2><span class="card-accent-cx">cx</span></h2>
+                    <p class="subtitle">Portable C++ Library</p>
+                    <p class="description">A complete foundation&mdash;strings, containers, file I/O, JSON, networking, terminal handling, threading, and more&mdash;all implemented from scratch with zero external dependencies. No Boost. No STL. No autoconf. No cmake.</p>
+                    <div class="platforms">
+                        <span>macOS</span>
+                        <span>Linux</span>
+                        <span>NetBSD</span>
+                        <span>Solaris</span>
+                        <span>SunOS</span>
+                        <span>IRIX</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://toddvernon.github.io/cx/" class="link-cx">Project Page</a>
+                        <a href="https://github.com/toddvernon/cx" class="link-cx">GitHub</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h2><span class="card-accent-cm">cmacs</span></h2>
+                    <p class="subtitle">Portable Terminal Editor</p>
+                    <p class="description">The grown-up nano. Always in insert mode&mdash;just open a file and start typing. Tab-completed commands, syntax highlighting, project management, split screens, and integrated builds. Built entirely on the cx library.</p>
+                    <div class="platforms">
+                        <span>macOS</span>
+                        <span>Linux</span>
+                        <span>NetBSD</span>
+                        <span>Solaris</span>
+                        <span>SunOS</span>
+                        <span>IRIX</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://toddvernon.github.io/cm/" class="link-cm">Project Page</a>
+                        <a href="https://github.com/toddvernon/cm" class="link-cm">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Apache 2.0 License &middot; <a href="https://github.com/toddvernon">@toddvernon</a></p>
+        </div>
+    </footer>
+</body>
+</html>
