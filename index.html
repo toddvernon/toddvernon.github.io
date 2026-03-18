@@ -6,147 +6,212 @@
     <title>Todd Vernon - Open Source</title>
     <style>
         :root {
-            --bg-dark: #fdfdfd;
+            --bg: #fdfdfd;
             --bg-card: #f4f4f4;
+            --bg-elevated: #eaeaea;
             --text: #1d1d1f;
             --text-muted: #6e6e73;
+            --border: rgba(0,0,0,0.08);
+            --accent-cm: #e94560;
+            --accent-ss: #10b981;
+            --accent-cx: #3b82f6;
+            --accent-signal: #8b5cf6;
+            --accent-photo: #f59e0b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: var(--bg-dark);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
             width: 100%;
         }
 
-        /* Hero */
+        /* ── Nav ── */
+        nav {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(253,253,253,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--bg-card);
+        }
+
+        .nav-links a.active {
+            color: var(--text);
+            background: var(--bg-card);
+            font-weight: 600;
+        }
+
+        .nav-links .gh-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .nav-links .gh-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+        /* ── Hero ── */
         .hero {
-            padding: 80px 0 40px;
+            padding: 80px 0 20px;
             text-align: center;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
             line-height: 1.7;
         }
 
-        /* Projects */
-        .projects {
-            padding: 50px 0 80px;
+        /* ── Section headers ── */
+        .section-header {
+            padding: 60px 0 28px;
         }
 
-        .project-grid {
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* ── Tool cards (full-width, big screenshots) ── */
+        .tool-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 30px;
-            max-width: 700px;
-            margin: 0 auto;
+            gap: 28px;
         }
 
-        @media (max-width: 700px) {
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .project-card {
+        .tool-card {
             background: var(--bg-card);
             border-radius: 16px;
             padding: 40px;
-            border: 1px solid rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
             text-decoration: none;
             color: inherit;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
             display: flex;
             flex-direction: column;
         }
 
-        .project-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
         }
 
-        .project-card h2 {
+        .tool-card h2 {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .project-card .card-accent-cx {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .project-card .card-accent-cm {
-            background: linear-gradient(135deg, #e94560, #d63050);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .project-card .card-accent-ss {
-            background: linear-gradient(135deg, #10b981, #059669);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .project-card .thumb {
+        .tool-card .thumb {
             width: 100%;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             border: 1px solid rgba(0,0,0,0.1);
         }
 
-        .project-card .subtitle {
+        .tool-card .subtitle {
             font-size: 1.05rem;
             font-weight: 500;
             color: var(--text);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
-        .project-card .description {
+        .tool-card .description {
             color: var(--text-muted);
             font-size: 0.95rem;
             line-height: 1.7;
             flex-grow: 1;
         }
 
-        .project-card .platforms {
+        .tool-card .platforms {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 20px;
         }
 
-        .project-card .platforms span {
+        .tool-card .platforms span {
             background: rgba(0,0,0,0.05);
             padding: 4px 12px;
             border-radius: 12px;
@@ -155,42 +220,176 @@
             font-weight: 500;
         }
 
-        .project-card .links {
+        .tool-card .links {
             margin-top: 20px;
             display: flex;
             gap: 15px;
         }
 
-        .project-card .links a {
+        .tool-card .links a {
             font-size: 0.9rem;
             font-weight: 600;
             text-decoration: none;
             transition: opacity 0.2s;
         }
 
-        .project-card .links a:hover {
+        .tool-card .links a:hover {
             opacity: 0.7;
         }
 
-        .link-cx {
-            color: #2563eb;
+        /* ── Placeholder card (coming soon) ── */
+        .tool-card.placeholder {
+            border-style: dashed;
+            border-color: rgba(0,0,0,0.12);
+            background: rgba(244,244,244,0.5);
         }
 
-        .link-cm {
-            color: #d63050;
+        .tool-card.placeholder:hover {
+            transform: none;
+            box-shadow: none;
         }
 
-        .link-ss {
-            color: #059669;
+        .tool-card .thumb-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: var(--bg-elevated);
+            border: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
         }
 
-        /* Footer */
-        footer {
-            margin-top: auto;
-            padding: 30px 0;
-            text-align: center;
+        .coming-soon-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-left: 10px;
+            vertical-align: middle;
+            background: rgba(0,0,0,0.06);
+            color: var(--text-muted);
+        }
+
+        /* ── Library cards (compact row) ── */
+        .lib-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .lib-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .lib-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .lib-card .lib-thumb {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .lib-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .lib-card .lib-desc {
             color: var(--text-muted);
             font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .lib-card .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .lib-card .platforms span {
+            background: rgba(0,0,0,0.05);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .lib-card .lib-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .lib-card .lib-links a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .lib-card .lib-links a:hover { opacity: 0.7; }
+
+        /* ── Accent colors ── */
+        .accent-cm { color: var(--accent-cm); }
+        .accent-ss { color: var(--accent-ss); }
+        .accent-cx { color: var(--accent-cx); }
+        .accent-signal { color: var(--accent-signal); }
+        .accent-photo { color: var(--accent-photo); }
+
+        .grad-cm {
+            background: linear-gradient(135deg, #e94560, #d63050);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .grad-ss {
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .grad-cx {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .grad-signal {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .grad-photo {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .link-cm { color: #d63050; }
+        .link-ss { color: #059669; }
+        .link-cx { color: #2563eb; }
+        .link-signal { color: #7c3aed; }
+        .link-photo { color: #d97706; }
+
+        /* ── Footer ── */
+        footer {
+            margin-top: auto;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
         footer a {
@@ -199,80 +398,129 @@
             font-weight: 500;
         }
 
-        footer a:hover {
-            text-decoration: underline;
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .tool-card { padding: 24px; }
+            .lib-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .lib-card .lib-links { margin-top: 4px; }
+            .nav-links a:not(.gh-link) { font-size: 0.8rem; }
+            .nav-links { gap: 14px; }
         }
     </style>
 </head>
 <body>
-    <section class="hero">
-        <div class="container">
-            <h1>Open Source</h1>
-            <p>Portable C++ that builds on everything from your M3 Mac to a 1993 SPARCstation. No dependencies, no package managers. Just <code>make</code>.</p>
-        </div>
-    </section>
 
-    <section class="projects">
-        <div class="container">
-            <div class="project-grid">
-                <div class="project-card">
-                    <h2><span class="card-accent-cm">cmacs</span></h2>
-                    <img src="cm_thumb.png" alt="cmacs screenshot" class="thumb">
-                    <p class="subtitle">Portable Terminal Editor</p>
-                    <p class="description">The grown-up nano. Always in insert mode&mdash;just open a file and start typing. Tab-completed commands, syntax highlighting, project management, split screens, and integrated builds. Built entirely on the cx library.</p>
-                    <div class="platforms">
-                        <span>macOS</span>
-                        <span>Linux</span>
-                        <span>NetBSD</span>
-                        <span>Solaris</span>
-                        <span>SunOS</span>
-                        <span>IRIX</span>
-                    </div>
-                    <div class="links">
-                        <a href="https://toddvernon.github.io/cm/" class="link-cm">Project Page</a>
-                        <a href="https://github.com/toddvernon/cm" class="link-cm">GitHub</a>
-                    </div>
+<!-- Nav -->
+<nav>
+    <div class="container">
+        <a href="#" class="nav-name">Todd Vernon</a>
+        <div class="nav-links">
+            <a href="#applications" class="active">Applications</a>
+            <a href="#libraries">Libraries</a>
+            <a href="https://github.com/toddvernon" class="gh-link">
+                <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                GitHub
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Open Source</h1>
+        <p>Terminal applications and the portable C++ library behind them. Mouse and keyboard work equally well. Built to last, built to run everywhere.</p>
+    </div>
+</section>
+
+<!-- Applications -->
+<section id="applications">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">Applications</p>
+        </div>
+
+        <div class="tool-grid">
+            <!-- cmacs -->
+            <div class="tool-card">
+                <h2><span class="grad-cm">cmacs</span></h2>
+                <img src="cm_thumb.png" alt="cmacs screenshot" class="thumb">
+                <p class="subtitle">Portable Terminal Editor</p>
+                <p class="description">The grown-up nano. Always in insert mode&mdash;just open a file and start typing. Full mouse support and keyboard-driven commands work equally well. Discoverable ESC commands, syntax highlighting, project management, split screens, and integrated builds. Built entirely on the cx library.</p>
+                <div class="platforms">
+                    <span>macOS</span>
+                    <span>Linux</span>
+                    <span>Raspberry Pi</span>
+                    <span>NetBSD</span>
+                    <span>Solaris</span>
+                    <span>SunOS</span>
+                    <span>IRIX</span>
                 </div>
-                <div class="project-card">
-                    <h2><span class="card-accent-ss">ss</span></h2>
-                    <img src="ss_thumb.png" alt="ss screenshot" class="thumb">
-                    <p class="subtitle">Terminal Spreadsheet</p>
-                    <p class="description">A real spreadsheet in your terminal. Formulas, cell references, currency and date formatting, freeze panes, colors, and UTF-8 box drawing&mdash;all with zero dependencies. Built entirely on the cx library.</p>
-                    <div class="platforms">
-                        <span>macOS</span>
-                        <span>Linux</span>
-                    </div>
-                    <div class="links">
-                        <a href="https://toddvernon.github.io/ss/" class="link-ss">Project Page</a>
-                        <a href="https://github.com/toddvernon/ss" class="link-ss">GitHub</a>
-                    </div>
+                <div class="links">
+                    <a href="https://toddvernon.github.io/cm/" class="link-cm">Project Page</a>
+                    <a href="https://github.com/toddvernon/cm" class="link-cm">GitHub</a>
                 </div>
-                <div class="project-card">
-                    <h2><span class="card-accent-cx">cx</span></h2>
-                    <img src="cx_thumb.png" alt="cx library" class="thumb">
-                    <p class="subtitle">Portable C++ Library</p>
-                    <p class="description">A complete foundation&mdash;strings, containers, file I/O, JSON, networking, terminal handling, threading, and more&mdash;all implemented from scratch with zero external dependencies. No Boost. No STL. No autoconf. No cmake.</p>
-                    <div class="platforms">
-                        <span>macOS</span>
-                        <span>Linux</span>
-                        <span>NetBSD</span>
-                        <span>Solaris</span>
-                        <span>SunOS</span>
-                        <span>IRIX</span>
-                    </div>
-                    <div class="links">
-                        <a href="https://toddvernon.github.io/cx/" class="link-cx">Project Page</a>
-                        <a href="https://github.com/toddvernon/cx" class="link-cx">GitHub</a>
-                    </div>
+            </div>
+
+            <!-- ss -->
+            <div class="tool-card">
+                <h2><span class="grad-ss">ss</span></h2>
+                <img src="ss_thumb.png" alt="ss screenshot" class="thumb">
+                <p class="subtitle">Terminal Spreadsheet</p>
+                <p class="description">A real spreadsheet in your terminal. Full mouse support&mdash;click cells, drag to select ranges, scroll with the wheel&mdash;or stay on the keyboard. Formulas, cell references, currency and date formatting, freeze panes, colors, and UTF-8 box drawing. Zero dependencies. Built entirely on the cx library.</p>
+                <div class="platforms">
+                    <span>macOS</span>
+                    <span>Linux</span>
+                    <span>Raspberry Pi</span>
+                </div>
+                <div class="links">
+                    <a href="https://toddvernon.github.io/ss/" class="link-ss">Project Page</a>
+                    <a href="https://github.com/toddvernon/ss" class="link-ss">GitHub</a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        <div class="container">
-            <p>Apache 2.0 License &middot; <a href="https://github.com/toddvernon">@toddvernon</a></p>
+<!-- Libraries -->
+<section id="libraries">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">Libraries</p>
+            <h2 class="section-title">What they're built on</h2>
+            <p class="section-desc">The portable C++ foundation. No Boost, no STL, no autoconf, no cmake. Just <code>make</code>.</p>
         </div>
-    </footer>
+
+        <div class="lib-grid">
+            <div class="lib-card">
+                <h3><span class="grad-cx">cx</span></h3>
+                <img src="cx_thumb.png" alt="cx library" class="lib-thumb">
+                <p class="lib-desc">Strings, containers, file I/O, JSON, networking, terminal handling, threading, expression evaluation, and more&mdash;all implemented from scratch with zero external dependencies. The foundation for cmacs and ss.</p>
+                <div class="platforms">
+                    <span>macOS</span>
+                    <span>Linux</span>
+                    <span>Raspberry Pi</span>
+                    <span>NetBSD</span>
+                    <span>Solaris</span>
+                    <span>SunOS</span>
+                    <span>IRIX</span>
+                </div>
+                <div class="lib-links">
+                    <a href="https://github.com/toddvernon/cx" class="link-cx">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>Apache 2.0 License &middot; <a href="https://github.com/toddvernon">@toddvernon</a></p>
+    </div>
+</footer>
+
 </body>
 </html>
