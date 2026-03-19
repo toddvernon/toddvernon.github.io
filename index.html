@@ -517,6 +517,29 @@
             <!-- photoTools -->
             <div class="tool-card">
                 <h2><span class="grad-photo">photoTools</span></h2>
+                <div style="background:#1d1d1f; border:1px solid rgba(0,0,0,0.12); border-radius:10px; overflow:hidden; margin-bottom:16px;">
+                    <div style="display:flex; gap:6px; padding:10px 16px; background:rgba(255,255,255,0.05); border-bottom:1px solid rgba(255,255,255,0.08);">
+                        <div style="width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.15);"></div>
+                        <div style="width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.15);"></div>
+                        <div style="width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.15);"></div>
+                    </div>
+                    <div style="padding:20px; font-family:'SF Mono',Monaco,'Courier New',monospace; font-size:0.82rem; color:#e4e4e7; line-height:1.8;">
+                        <div><span style="color:#86868b;"># Import new photos</span></div>
+                        <div><span style="color:#fbbf24;">photocopy</span> ~/Downloads/phone-photos <span style="color:#f5a0b0;">/Volumes/Photos</span></div>
+                        <br>
+                        <div><span style="color:#86868b;"># Archive structure</span></div>
+                        <div><span style="color:#f5a0b0;">/Volumes/Photos/</span></div>
+                        <div>&nbsp;&nbsp;<span style="color:#f5a0b0;">2024/</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#f5a0b0;">03-15-2024/</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-03-15-0000.JPG</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-03-15-0001.HEIC</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-03-15-0002.MOV</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#f5a0b0;">07-04-2024/</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-07-04-0000.HEIC</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-07-04-0001.HEIC</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2024-07-04-0002.MOV</div>
+                    </div>
+                </div>
                 <p class="subtitle">Photo &amp; Video Archive Manager</p>
                 <p class="description">Command-line tools for organizing photos and videos into a date-structured archive. Connect your phone, download photos, run <code style="color:var(--accent-photo);">photocopy</code>&mdash;files are sorted by EXIF/QuickTime creation date, deduplicated byte-for-byte, and renumbered chronologically. Six tools in one binary: photocopy, photorenumber, photodedup, photocheck, photocheckexif, and videocheckqt. Great as a family photo archive&mdash;everyone imports to the same destination and duplicates are handled automatically.</p>
                 <div class="platforms">
@@ -536,7 +559,7 @@
     <div class="container">
         <div class="section-header">
             <p class="section-label">Libraries</p>
-            <h2 class="section-title">What they're built on</h2>
+            <h2 class="section-title">What cmacs and ss are built on</h2>
             <p class="section-desc">The portable C++ foundation. No Boost, no STL, no autoconf, no cmake. Just <code>make</code>.</p>
         </div>
 
